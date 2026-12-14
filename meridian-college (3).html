@@ -1,0 +1,541 @@
+<title>Meridian College</title>
+<meta name="claude:search" content="Multi-page college website for a fictional institution called Meridian College. Pages for home, about us, departments, courses with search and filters, faculty directory, events calendar, a student login with a sample dashboard, and a contact form. Modern teal and ink design with light and dark themes. Also known as a university or campus site template.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky top bar, hash-routed sections, one ink-coloured band for hero + footer, content on a 1120px wrap */
+:root{
+  --bg:#F3F7F7; --surface:#FFFFFF; --fg:#10222B; --muted:#4F636D; --line:#D3DEE1;
+  --accent:#0A6C74; --accent-fg:#FFFFFF; --ink:#0D2B36; --ink-fg:#E6F0F2; --ink-muted:#9CB6BD;
+  --mark:#E8A317; --ok:#1E7A4B; --warn:#9A6200;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1519; --surface:#12222A; --fg:#E5EFF1; --muted:#9BB0B7; --line:#24383F;
+  --accent:#4CC3CB; --accent-fg:#052229; --ink:#07191F; --ink-fg:#E6F0F2; --ink-muted:#8EABB3;
+  --mark:#F0B63A; --ok:#5CCB92; --warn:#E3AE4A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1519; --surface:#12222A; --fg:#E5EFF1; --muted:#9BB0B7; --line:#24383F;
+  --accent:#4CC3CB; --accent-fg:#052229; --ink:#07191F; --ink-fg:#E6F0F2; --ink-muted:#8EABB3;
+  --mark:#F0B63A; --ok:#5CCB92; --warn:#E3AE4A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:700}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--ink-fg)}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-fg);font:700 1.15rem var(--display);flex:none}
+.brand svg{width:30px;height:30px}
+nav.main{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+nav.main a{color:var(--ink-muted);text-decoration:none;padding:8px 11px;border-radius:8px;font-size:.92rem;font-weight:500}
+nav.main a:hover{color:var(--ink-fg)}
+nav.main a[aria-current="page"]{color:var(--ink-fg);background:rgba(255,255,255,.1)}
+nav.main a.cta{background:var(--mark);color:#1A1200;margin-left:6px}
+.menu-btn{display:none;margin-left:auto;background:transparent;border:1px solid var(--ink-muted);color:var(--ink-fg);border-radius:8px;padding:8px 12px;font:600 .9rem var(--body);cursor:pointer}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ink);flex-direction:column;align-items:stretch;padding:8px max(16px,env(safe-area-inset-left,0px)) 14px;border-top:1px solid rgba(255,255,255,.12)}
+  nav.main.open{display:flex}
+  nav.main a{padding:12px 10px}
+  nav.main a.cta{margin:6px 0 0;text-align:center}
+}
+
+/* buttons, inputs */
+.btn{display:inline-block;border:0;border-radius:9px;padding:12px 20px;font:600 .95rem var(--body);cursor:pointer;text-decoration:none;background:var(--accent);color:var(--accent-fg)}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.mark{background:var(--mark);color:#1A1200}
+.btn:hover{filter:brightness(1.08)}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:11px 12px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 40%,transparent);border-color:var(--accent)}
+.field{margin-bottom:16px}
+.err{color:#C0392B;font-size:.85rem;margin-top:5px;min-height:1.2em}
+:root[data-theme="dark"] .err{color:#FF8E7E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#FF8E7E}}
+
+/* page sections */
+.page{display:none}
+.page.on{display:block}
+.band{background:var(--ink);color:var(--ink-fg)}
+.section{padding-block:clamp(40px,7vw,80px)}
+.page-head{padding-block:clamp(36px,6vw,64px) 8px}
+.page-head p{max-width:62ch;margin-top:12px;color:var(--muted)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+
+/* hero */
+.hero{padding-block:clamp(40px,7vw,84px)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero p.lead{margin-top:18px;max-width:52ch;color:var(--ink-muted);font-size:1.1rem}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero h1 em{font-style:normal;color:var(--mark)}
+.hero .eyebrow{color:var(--mark)}
+.arch{width:100%;max-width:380px;justify-self:end;height:auto}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.arch{justify-self:start;max-width:260px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-34px;position:relative}
+.stats div{background:var(--surface);padding:20px}
+.stats b{display:block;font:700 1.9rem var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.stats span{font-size:.85rem;color:var(--muted)}
+.notice{display:flex;gap:12px;align-items:flex-start}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.tag.mark{background:color-mix(in srgb,var(--mark) 25%,transparent);color:var(--warn)}
+.row-between{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+
+/* department tiles */
+.dept h3{margin:8px 0}
+.dept .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.dept .code{font:700 .8rem var(--display);letter-spacing:.1em;color:var(--accent)}
+
+/* filter bar */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.filters>*{flex:1 1 180px;min-width:0}
+.filters .grow{flex:2 1 240px}
+.count{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:.93rem}
+th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--line) 35%,transparent)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+
+/* faculty */
+.person{display:flex;gap:16px;align-items:flex-start}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 1.1rem var(--display);color:#fff}
+.person h3{font-size:1.05rem}
+.person .role{font-size:.88rem;color:var(--muted)}
+.person .area{margin-top:10px;font-size:.9rem}
+.mailtxt{font-size:.85rem;color:var(--accent);word-break:break-all;margin-top:8px;user-select:all}
+
+/* events */
+.ev{display:grid;grid-template-columns:78px 1fr auto;gap:18px;align-items:center;padding:18px 20px}
+.date{text-align:center;border-radius:9px;background:var(--ink);color:var(--ink-fg);padding:8px 0}
+.date b{display:block;font:700 1.7rem var(--display);line-height:1;font-variant-numeric:tabular-nums}
+.date span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mark)}
+.ev h3{font-size:1.05rem}
+.ev p{font-size:.9rem;color:var(--muted);margin-top:3px}
+@media (max-width:560px){.ev{grid-template-columns:64px 1fr}.ev .tag{grid-column:2}}
+.evlist{display:grid;gap:12px}
+
+/* login + dashboard */
+.login-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media (max-width:760px){.login-wrap{grid-template-columns:1fr}}
+.bar-track{height:9px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:9px}
+.bar-fill.low{background:var(--mark)}
+.att{display:grid;gap:14px}
+.att .l{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:5px;gap:10px}
+.tt{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.tt li{display:grid;grid-template-columns:92px 1fr;gap:12px;font-size:.92rem}
+.tt time{font-variant-numeric:tabular-nums;color:var(--muted)}
+#dash{display:none}
+#dash.on{display:block}
+.sample{font-size:.8rem;color:var(--muted)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.info dt{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.info dd{margin:3px 0 0;font-size:1rem}
+.copy{margin-left:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:2px 9px;font-size:.78rem;cursor:pointer}
+.status{margin-top:14px;padding:12px 14px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,transparent);font-size:.92rem}
+
+footer{background:var(--ink);color:var(--ink-muted);margin-top:60px;padding-block:44px;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px}
+footer h4{color:var(--ink-fg);font:600 .8rem var(--body);letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}
+footer a{display:block;color:var(--ink-muted);text-decoration:none;padding:3px 0}
+footer a:hover{color:var(--ink-fg)}
+.theme-btn{margin-top:22px;background:transparent;border:1px solid var(--ink-muted);color:var(--ink-fg);border-radius:8px;padding:7px 12px;font:500 .85rem var(--body);cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.page.on{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Meridian College home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V15a12 12 0 0 1 24 0v13" fill="none" stroke="#E8A317" stroke-width="3"/><path d="M10 28V16a6 6 0 0 1 12 0v12" fill="none" stroke="#E6F0F2" stroke-width="3"/><path d="M16 28V10" stroke="#E6F0F2" stroke-width="3"/></svg>
+      Meridian College
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#home" data-r="home">Home</a>
+      <a href="#about" data-r="about">About us</a>
+      <a href="#departments" data-r="departments">Departments</a>
+      <a href="#courses" data-r="courses">Courses</a>
+      <a href="#faculty" data-r="faculty">Faculty</a>
+      <a href="#events" data-r="events">Events</a>
+      <a href="#contact" data-r="contact">Contact</a>
+      <a href="#login" data-r="login" class="cta">Student login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="page-home">
+  <div class="band hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Admissions 2027 open until 28 February</p>
+        <h1 style="margin-top:12px">Learn where theory meets <em>the workshop floor.</em></h1>
+        <p class="lead">Meridian College offers undergraduate and postgraduate programmes in engineering, science, management and the humanities, taught in small batches with a lab or studio hour attached to every credit.</p>
+        <div class="actions">
+          <a class="btn mark" href="#courses">Browse courses</a>
+          <a class="btn alt" href="#about">Why Meridian</a>
+        </div>
+      </div>
+      <svg class="arch" viewBox="0 0 380 340" role="img" aria-label="Stylised campus arches">
+        <rect x="10" y="300" width="360" height="6" fill="#E8A317"/>
+        <path d="M30 300V170a70 70 0 0 1 140 0v130z" fill="#12404F"/>
+        <path d="M210 300V120a70 70 0 0 1 140 0v180z" fill="#0A6C74"/>
+        <path d="M70 300V180a30 30 0 0 1 60 0v120z" fill="#0D2B36"/>
+        <path d="M250 300V130a30 30 0 0 1 60 0v170z" fill="#E6F0F2" opacity=".92"/>
+        <circle cx="100" cy="90" r="22" fill="#E8A317"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats" role="list">
+      <div role="listitem"><b>38</b><span>Programmes</span></div>
+      <div role="listitem"><b>14:1</b><span>Student to faculty ratio</span></div>
+      <div role="listitem"><b>92%</b><span>2026 batch placed or in higher study</span></div>
+      <div role="listitem"><b>1987</b><span>Year founded</span></div>
+    </div>
+    <div class="section">
+      <div class="row-between"><div><p class="eyebrow">Notices</p><h2>What is happening this term</h2></div><a href="#events">All events</a></div>
+      <div class="grid g3">
+        <div class="card"><span class="tag mark">Admissions</span><h3 style="margin-top:12px">Open house, 9 January</h3><p class="muted" style="margin-top:8px">Meet department heads, tour the labs and ask about scholarships. Parents are welcome.</p></div>
+        <div class="card"><span class="tag">Academics</span><h3 style="margin-top:12px">Odd-semester results</h3><p class="muted" style="margin-top:8px">Results are released through the student portal. Revaluation forms close ten days after release.</p></div>
+        <div class="card"><span class="tag">Campus</span><h3 style="margin-top:12px">Library hours extended</h3><p class="muted" style="margin-top:8px">The central library stays open until 10 pm on weekdays during the examination fortnight.</p></div>
+      </div>
+    </div>
+    <div class="section" style="padding-top:0">
+      <div class="row-between"><div><p class="eyebrow">Departments</p><h2>Seven places to specialise</h2></div><a href="#departments">See all departments</a></div>
+      <div class="grid g4" id="homeDepts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about">
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">About us</p><h1 style="margin-top:10px">A college built around making things</h1><p>Meridian was founded in 1987 by a group of engineers and teachers who wanted students to spend as much time building as listening. That idea still shapes the timetable.</p></div>
+    <div class="section grid g2" style="align-items:start">
+      <div class="card"><h3>Our mission</h3><p class="muted" style="margin-top:10px">To give every student a working command of their subject, the habit of testing ideas against evidence, and the confidence to explain both to people outside their field.</p></div>
+      <div class="card"><h3>Our vision</h3><p class="muted" style="margin-top:10px">A college where a first-year can walk into a lab, a studio or a field site and contribute to real work within a semester.</p></div>
+    </div>
+    <div class="section" style="padding-top:0">
+      <h2>Milestones</h2>
+      <div class="grid g2" style="margin-top:20px">
+        <div class="card"><b class="tag">1987</b><p style="margin-top:10px">Founded with 120 students and two departments, Mechanical and Civil.</p></div>
+        <div class="card"><b class="tag">2003</b><p style="margin-top:10px">Computer Science and Electronics departments opened; first postgraduate batch admitted.</p></div>
+        <div class="card"><b class="tag">2014</b><p style="margin-top:10px">Autonomous status granted, allowing the college to design its own syllabi.</p></div>
+        <div class="card"><b class="tag">2024</b><p style="margin-top:10px">New innovation centre opened with fabrication, electronics and design studios.</p></div>
+      </div>
+    </div>
+    <div class="section" style="padding-top:0">
+      <h2>Campus facilities</h2>
+      <div class="grid g3" style="margin-top:20px">
+        <div class="card"><h3>Central library</h3><p class="muted" style="margin-top:8px">Over 60,000 volumes, journal access and 300 quiet study seats.</p></div>
+        <div class="card"><h3>Innovation centre</h3><p class="muted" style="margin-top:8px">Fabrication lab, electronics bench and a studio students can book for projects.</p></div>
+        <div class="card"><h3>Hostels and transport</h3><p class="muted" style="margin-top:8px">Separate residences for men and women, and college buses on eleven city routes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="page" id="page-departments">
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Departments</p><h1 style="margin-top:10px">Find your department</h1><p>Each department runs its own labs and advises its own students. Open the courses page to see programmes for any of them.</p></div>
+    <div class="section grid g3" id="deptGrid"></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="page" id="page-courses">
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Courses</p><h1 style="margin-top:10px">Programmes offered</h1><p>Search by name or code, or filter by department and level. Intake figures are for the 2027 academic year.</p></div>
+    <div class="filters">
+      <div class="grow"><label for="cSearch">Search</label><input id="cSearch" type="search" placeholder="e.g. Data Science or CS201"></div>
+      <div><label for="cDept">Department</label><select id="cDept"></select></div>
+      <div><label for="cLevel">Level</label><select id="cLevel"><option value="">All levels</option><option>Undergraduate</option><option>Postgraduate</option></select></div>
+    </div>
+    <p class="count" id="cCount" aria-live="polite"></p>
+    <div class="tablewrap"><table><thead><tr><th>Code</th><th>Programme</th><th>Department</th><th>Level</th><th>Duration</th><th>Intake</th></tr></thead><tbody id="cBody"></tbody></table></div>
+    <div class="empty" id="cEmpty" hidden>No programmes match. Clear a filter and try again.</div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section class="page" id="page-faculty">
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Faculty details</p><h1 style="margin-top:10px">The people who teach here</h1><p>Contact details are listed so that students and applicants can write to a department directly.</p></div>
+    <div class="filters">
+      <div class="grow"><label for="fSearch">Search by name or research area</label><input id="fSearch" type="search" placeholder="e.g. VLSI or Anitha"></div>
+      <div><label for="fDept">Department</label><select id="fDept"></select></div>
+    </div>
+    <p class="count" id="fCount" aria-live="polite"></p>
+    <div class="grid g3" id="fGrid"></div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="page" id="page-events">
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Events</p><h1 style="margin-top:10px">Upcoming on campus</h1><p>Dates are for the coming term. Open events are marked and need no registration.</p></div>
+    <div class="filters">
+      <div><label for="eCat">Category</label><select id="eCat"></select></div>
+    </div>
+    <div class="evlist" id="eList"></div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section class="page" id="page-login">
+  <div class="wrap">
+    <div id="loginView">
+      <div class="page-head"><p class="eyebrow">Student login</p><h1 style="margin-top:10px">Sign in to the student portal</h1></div>
+      <div class="section login-wrap" style="padding-top:24px">
+        <form class="card" id="loginForm" novalidate>
+          <div class="field"><label for="roll">Roll number</label><input id="roll" autocomplete="username" placeholder="e.g. 24CS1042"><div class="err" id="rollErr"></div></div>
+          <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><div class="err" id="pwErr"></div></div>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+        <div>
+          <h3>About this demo</h3>
+          <p class="muted" style="margin-top:10px">This is a front-end preview. Enter any roll number and a password of at least six characters to open a sample dashboard. Nothing is sent or stored, and no real accounts exist.</p>
+          <h3 style="margin-top:24px">What the portal shows</h3>
+          <p class="muted" style="margin-top:10px">Attendance by course, the week's timetable and notices from your department.</p>
+        </div>
+      </div>
+    </div>
+    <div id="dash">
+      <div class="page-head"><p class="eyebrow">Student portal</p>
+        <div class="row-between" style="margin:10px 0 0"><h1 id="hello">Welcome</h1><button class="btn alt" id="logout" type="button">Sign out</button></div>
+        <p class="sample">Sample data for demonstration only.</p></div>
+      <div class="section grid g2" style="align-items:start;padding-top:24px">
+        <div class="card"><h3>Attendance this semester</h3><div class="att" id="att" style="margin-top:18px"></div></div>
+        <div class="card"><h3>Today's timetable</h3><ul class="tt" id="tt" style="margin-top:18px"></ul></div>
+        <div class="card" style="grid-column:1/-1"><h3>Notices</h3>
+          <ul class="tt" style="margin-top:14px">
+            <li><time>14 Dec</time><span>Internal assessment 2 marks are now visible for all courses.</span></li>
+            <li><time>16 Dec</time><span>Library books due before the winter break must be returned by 22 December.</span></li>
+            <li><time>20 Dec</time><span>Fee receipt for the even semester is available to download from your account office.</span></li>
+          </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="page-contact">
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Contact</p><h1 style="margin-top:10px">Get in touch</h1><p>The admissions office answers within two working days. For urgent matters, call during office hours.</p></div>
+    <div class="section contact-grid" style="padding-top:24px">
+      <dl class="info card" style="margin:0">
+        <dt>Address</dt><dd>42 University Road, Chennai 600 000</dd>
+        <dt>Admissions</dt><dd><span id="mail">admissions@meridian.example</span><button class="copy" type="button" data-copy="admissions@meridian.example">Copy</button></dd>
+        <dt>Phone</dt><dd><span>+91 44 0000 0000</span><button class="copy" type="button" data-copy="+91 44 0000 0000">Copy</button></dd>
+        <dt>Office hours</dt><dd>Monday to Friday, 9:30 am to 4:30 pm<br>Saturday, 9:30 am to 1 pm</dd>
+      </dl>
+      <form class="card" id="contactForm" novalidate>
+        <div class="field"><label for="cName">Your name</label><input id="cName" autocomplete="name"><div class="err" id="cNameErr"></div></div>
+        <div class="field"><label for="cMail">Email</label><input id="cMail" type="email" autocomplete="email"><div class="err" id="cMailErr"></div></div>
+        <div class="field"><label for="cTopic">Topic</label><select id="cTopic"><option>Admissions</option><option>Scholarships</option><option>Examinations</option><option>Placements</option><option>Other</option></select></div>
+        <div class="field"><label for="cMsg">Message</label><textarea id="cMsg"></textarea><div class="err" id="cMsgErr"></div></div>
+        <button class="btn" type="submit">Send message</button>
+        <div class="status" id="cStatus" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Meridian College</h4><p>Autonomous college of engineering, science, management and the humanities. Founded 1987.</p></div>
+      <div><h4>Explore</h4><a href="#about">About us</a><a href="#departments">Departments</a><a href="#courses">Courses</a><a href="#faculty">Faculty</a></div>
+      <div><h4>Students</h4><a href="#events">Events</a><a href="#login">Student login</a><a href="#contact">Contact</a></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">Switch theme</button>
+    <p style="margin-top:22px;font-size:.82rem">Meridian College is a fictional institution used for this sample site. All names, figures and contact details are placeholders.</p>
+  </div>
+</footer>
+
+<script>
+var DEPTS=[
+ {id:"CSE",name:"Computer Science and Engineering",head:"Dr. Anitha Raghavan",blurb:"Algorithms, systems, machine learning and secure software, with a capstone built for an external client.",labs:6,progs:6},
+ {id:"ECE",name:"Electronics and Communication",head:"Dr. Karthik Subramanian",blurb:"Embedded systems, VLSI design and wireless communication taught on real boards and test equipment.",labs:7,progs:5},
+ {id:"MEC",name:"Mechanical Engineering",head:"Dr. Salim Abdullah",blurb:"Thermal systems, manufacturing and design, with a fully equipped fabrication shop open to all years.",labs:8,progs:4},
+ {id:"CIV",name:"Civil Engineering",head:"Dr. Priya Natarajan",blurb:"Structures, geotechnics and water resources, including field surveys on live sites around the city.",labs:5,progs:4},
+ {id:"MBA",name:"Business Administration",head:"Prof. Meera Iyer",blurb:"General management with tracks in analytics, marketing and operations, built around case work and internships.",labs:2,progs:3},
+ {id:"SCI",name:"Physics and Mathematics",head:"Dr. Rohan Mehta",blurb:"Core science for the whole college and an honours programme in applied physics and statistics.",labs:4,progs:4},
+ {id:"HUM",name:"English and Humanities",head:"Prof. Lakshmi Venkat",blurb:"Communication, literature and ethics courses, and a writing centre that supports every department.",labs:1,progs:3}
+];
+var COURSES=[
+ ["CS101","B.Tech Computer Science and Engineering","CSE","Undergraduate","4 years",120],
+ ["CS201","B.Tech Artificial Intelligence and Data Science","CSE","Undergraduate","4 years",60],
+ ["CS601","M.Tech Software Engineering","CSE","Postgraduate","2 years",24],
+ ["CS611","M.Sc Data Science","CSE","Postgraduate","2 years",30],
+ ["EC101","B.Tech Electronics and Communication","ECE","Undergraduate","4 years",90],
+ ["EC301","B.Tech VLSI Design and Technology","ECE","Undergraduate","4 years",40],
+ ["EC601","M.Tech Embedded Systems","ECE","Postgraduate","2 years",18],
+ ["ME101","B.Tech Mechanical Engineering","MEC","Undergraduate","4 years",90],
+ ["ME301","B.Tech Mechatronics","MEC","Undergraduate","4 years",40],
+ ["ME601","M.Tech Thermal Engineering","MEC","Postgraduate","2 years",18],
+ ["CE101","B.Tech Civil Engineering","CIV","Undergraduate","4 years",60],
+ ["CE601","M.Tech Structural Engineering","CIV","Postgraduate","2 years",18],
+ ["BA101","BBA Business Administration","MBA","Undergraduate","3 years",90],
+ ["BA601","MBA General Management","MBA","Postgraduate","2 years",60],
+ ["BA611","MBA Business Analytics","MBA","Postgraduate","2 years",30],
+ ["SC101","B.Sc Physics","SCI","Undergraduate","3 years",40],
+ ["SC102","B.Sc Mathematics and Statistics","SCI","Undergraduate","3 years",40],
+ ["SC601","M.Sc Applied Physics","SCI","Postgraduate","2 years",20],
+ ["HU101","BA English Literature","HUM","Undergraduate","3 years",50],
+ ["HU601","MA English and Communication","HUM","Postgraduate","2 years",25]
+];
+var FACULTY=[
+ ["Dr. Anitha Raghavan","CSE","Professor and Head","Machine learning, medical imaging","anitha.raghavan"],
+ ["Dr. Imran Qureshi","CSE","Associate Professor","Cybersecurity, network protocols","imran.qureshi"],
+ ["Dr. Karthik Subramanian","ECE","Professor and Head","VLSI design, low-power circuits","karthik.subramanian"],
+ ["Dr. Nandini Rao","ECE","Assistant Professor","Wireless sensor networks, IoT","nandini.rao"],
+ ["Dr. Salim Abdullah","MEC","Professor and Head","Heat transfer, thermal storage","salim.abdullah"],
+ ["Dr. Vikram Pillai","MEC","Associate Professor","Additive manufacturing, robotics","vikram.pillai"],
+ ["Dr. Priya Natarajan","CIV","Professor and Head","Earthquake-resistant structures","priya.natarajan"],
+ ["Prof. Meera Iyer","MBA","Professor and Head","Consumer behaviour, brand strategy","meera.iyer"],
+ ["Dr. Arjun Das","MBA","Assistant Professor","Supply chains, business analytics","arjun.das"],
+ ["Dr. Rohan Mehta","SCI","Professor and Head","Condensed matter physics","rohan.mehta"],
+ ["Dr. Deepa Krishnan","SCI","Associate Professor","Probability, statistical inference","deepa.krishnan"],
+ ["Prof. Lakshmi Venkat","HUM","Professor and Head","Postcolonial literature, translation","lakshmi.venkat"]
+];
+var EVENTS=[
+ ["2027-01-09","Admissions open house","Open day","Lab tours, department talks and a scholarships desk. 10 am, main auditorium.",true],
+ ["2027-01-26","Republic Day assembly and NSS camp","Campus","Flag hoisting at 8 am followed by a three-day community service camp.",true],
+ ["2027-02-05","Vertex 2027 technical festival","Festival","Two days of project showcases, hackathon and robotics contests across all departments.",false],
+ ["2027-02-17","Guest lecture on chip design in India","Lecture","Open lecture hosted by the Electronics department, 2 pm in Seminar Hall B.",true],
+ ["2027-03-05","Rangoli annual cultural festival","Festival","Music, theatre, dance and the inter-department quiz. Evening events on the main lawn.",false],
+ ["2027-03-18","Campus placement drive","Careers","Final-year students meet visiting recruiters. Register through your department coordinator.",false],
+ ["2027-04-10","Graduation ceremony","Campus","Degree conferment for the 2026–27 batch, 10 am in the sports complex.",false]
+];
+var COLORS=["#0A6C74","#B3541E","#4B5FA8","#2F7D4F","#8A4F9E","#A8472F","#2F6F8F"];
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function deptName(id){var d=DEPTS.filter(function(x){return x.id===id})[0];return d?d.name:id}
+
+/* departments */
+function deptCard(d){return '<article class="card dept"><span class="code">'+d.id+'</span><h3>'+esc(d.name)+'</h3><p class="muted">'+esc(d.blurb)+'</p><div class="meta"><span>Head: '+esc(d.head)+'</span><span>'+d.progs+' programmes</span><span>'+d.labs+' labs</span></div></article>'}
+$("#deptGrid").innerHTML=DEPTS.map(deptCard).join("");
+$("#homeDepts").innerHTML=DEPTS.slice(0,4).map(function(d){return '<a class="card" href="#departments" style="text-decoration:none;color:inherit"><span class="eyebrow">'+d.id+'</span><h3 style="margin-top:6px;font-size:1.05rem">'+esc(d.name)+'</h3></a>'}).join("");
+
+/* courses */
+var deptOpts='<option value="">All departments</option>'+DEPTS.map(function(d){return '<option value="'+d.id+'">'+esc(d.name)+'</option>'}).join("");
+$("#cDept").innerHTML=deptOpts;$("#fDept").innerHTML=deptOpts;
+function renderCourses(){
+  var q=$("#cSearch").value.trim().toLowerCase(),d=$("#cDept").value,l=$("#cLevel").value;
+  var rows=COURSES.filter(function(c){return (!d||c[2]===d)&&(!l||c[3]===l)&&(!q||(c[0]+" "+c[1]).toLowerCase().indexOf(q)>-1)});
+  $("#cBody").innerHTML=rows.map(function(c){return '<tr><td class="num"><b>'+c[0]+'</b></td><td>'+esc(c[1])+'</td><td>'+esc(deptName(c[2]))+'</td><td><span class="tag'+(c[3]==="Postgraduate"?" mark":"")+'">'+c[3]+'</span></td><td>'+c[4]+'</td><td class="num">'+c[5]+' seats</td></tr>'}).join("");
+  $("#cCount").textContent=rows.length+" of "+COURSES.length+" programmes";
+  $("#cEmpty").hidden=rows.length>0;
+}
+["input","change"].forEach(function(e){["#cSearch","#cDept","#cLevel"].forEach(function(s){$(s).addEventListener(e,renderCourses)})});
+renderCourses();
+
+/* faculty */
+function renderFaculty(){
+  var q=$("#fSearch").value.trim().toLowerCase(),d=$("#fDept").value;
+  var rows=FACULTY.filter(function(f){return (!d||f[1]===d)&&(!q||(f[0]+" "+f[3]).toLowerCase().indexOf(q)>-1)});
+  $("#fGrid").innerHTML=rows.map(function(f){
+    var idx=DEPTS.map(function(x){return x.id}).indexOf(f[1]);
+    var ini=f[0].replace(/^(Dr\.|Prof\.)\s*/,"").split(" ").map(function(w){return w[0]}).slice(0,2).join("");
+    return '<article class="card person"><div class="avatar" style="background:'+COLORS[idx%COLORS.length]+'" aria-hidden="true">'+ini+'</div><div style="min-width:0"><h3>'+esc(f[0])+'</h3><div class="role">'+esc(f[2])+', '+f[1]+'</div><p class="area"><b>Research:</b> '+esc(f[3])+'</p><div class="mailtxt">'+f[4]+'@meridian.example</div></div></article>'}).join("");
+  $("#fCount").textContent=rows.length+" of "+FACULTY.length+" faculty members";
+}
+["input","change"].forEach(function(e){["#fSearch","#fDept"].forEach(function(s){$(s).addEventListener(e,renderFaculty)})});
+renderFaculty();
+
+/* events */
+var cats=[];EVENTS.forEach(function(e){if(cats.indexOf(e[2])<0)cats.push(e[2])});
+$("#eCat").innerHTML='<option value="">All categories</option>'+cats.map(function(c){return '<option>'+c+'</option>'}).join("");
+function renderEvents(){
+  var c=$("#eCat").value;
+  $("#eList").innerHTML=EVENTS.filter(function(e){return !c||e[2]===c}).map(function(e){
+    var d=new Date(e[0]+"T00:00:00Z");
+    var mon=d.toLocaleString("en-IN",{month:"short",timeZone:"UTC"}),day=d.getUTCDate(),wd=d.toLocaleString("en-IN",{weekday:"long",timeZone:"UTC"});
+    return '<article class="card ev"><div class="date"><b>'+day+'</b><span>'+mon+'</span></div><div style="min-width:0"><h3>'+esc(e[1])+'</h3><p>'+wd+' · '+esc(e[3])+'</p></div><span class="tag'+(e[4]?"":" mark")+'">'+(e[4]?"Open to all":e[2])+'</span></article>'}).join("");
+}
+$("#eCat").addEventListener("change",renderEvents);renderEvents();
+
+/* login */
+function showLogin(on){$("#loginView").style.display=on?"none":"";$("#dash").classList.toggle("on",on)}
+$("#loginForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var r=$("#roll").value.trim(),p=$("#pw").value,ok=true;
+  $("#rollErr").textContent="";$("#pwErr").textContent="";
+  if(!r){$("#rollErr").textContent="Enter your roll number.";ok=false}
+  if(p.length<6){$("#pwErr").textContent="Password must be at least six characters.";ok=false}
+  if(!ok)return;
+  $("#hello").textContent="Welcome, "+r.toUpperCase();
+  var att=[["Data Structures",91],["Digital Logic",84],["Engineering Mathematics III",78],["Communication Skills",96],["Database Systems",69]];
+  $("#att").innerHTML=att.map(function(a){return '<div><div class="l"><span>'+a[0]+'</span><b>'+a[1]+'%</b></div><div class="bar-track" role="img" aria-label="'+a[0]+' attendance '+a[1]+' percent"><div class="bar-fill'+(a[1]<75?" low":"")+'" style="width:'+a[1]+'%"></div></div></div>'}).join("");
+  var tt=[["9:00–10:00","Data Structures, Room B204"],["10:00–11:00","Engineering Mathematics III, Room B204"],["11:15–1:15","Digital Logic lab, ECE Lab 2"],["2:00–3:00","Database Systems, Room C110"],["3:00–4:00","Communication Skills, Seminar Hall A"]];
+  $("#tt").innerHTML=tt.map(function(t){return '<li><time>'+t[0]+'</time><span>'+t[1]+'</span></li>'}).join("");
+  showLogin(true);window.scrollTo(0,0);
+});
+$("#logout").addEventListener("click",function(){$("#pw").value="";showLogin(false);window.scrollTo(0,0)});
+
+/* contact */
+$("#contactForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var n=$("#cName").value.trim(),m=$("#cMail").value.trim(),g=$("#cMsg").value.trim(),ok=true;
+  $("#cNameErr").textContent=n?"":"Enter your name.";
+  $("#cMailErr").textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?"":"Enter a valid email address.";
+  $("#cMsgErr").textContent=g.length>=10?"":"Write at least a short sentence so we can help.";
+  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)||g.length<10)return;
+  var s=$("#cStatus");s.hidden=false;
+  s.textContent="Thanks, "+n+". This sample site has no mail server, so your message was not sent. Please use the admissions email or phone number shown here.";
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var t=b.getAttribute("data-copy");
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copied"},function(){b.textContent="Select text"})}catch(x){b.textContent="Select text"}
+  setTimeout(function(){b.textContent="Copy"},1600);
+});
+
+/* router */
+var ROUTES=["home","about","departments","courses","faculty","events","login","contact"];
+function route(){
+  var h=(location.hash||"").replace("#","");if(ROUTES.indexOf(h)<0)h="home";
+  ROUTES.forEach(function(r){$("#page-"+r).classList.toggle("on",r===h)});
+  document.querySelectorAll("nav.main a").forEach(function(a){if(a.getAttribute("data-r")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("#mainNav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+$("#menuBtn").addEventListener("click",function(){var o=$("#mainNav").classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false")});
+
+/* theme toggle */
+$("#themeBtn").addEventListener("click",function(){
+  var root=document.documentElement,cur=root.getAttribute("data-theme");
+  if(!cur)cur=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  root.setAttribute("data-theme",cur==="dark"?"light":"dark");
+});
+</script>
